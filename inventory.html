@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GridOps Intelligence — Supply Chain Risk Lab</title>
+<meta name="description" content="An interactive, independent manufacturing inventory risk simulation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon"><span></span><span></span><span></span></div><div>GRID<span>OPS</span><small>INTELLIGENCE</small></div></div>
+  <div class="side-section">WORKSPACE</div><a class="nav" href="index.html" style="text-decoration:none">Order integrity lab</a>
+  <button class="nav active" data-view="dashboard"><span class="nav-ico">▦</span> Risk analytics</button>
+  <button class="nav" data-view="method"><span class="nav-ico">◎</span> How it works</button>
+  <div class="side-footer"><div class="side-avatar">AN</div><div><strong>Ayan Ngariya</strong><small>Interview concept demo</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div class="crumb">Operations <span>/</span> <strong id="crumb">Inventory risk</strong></div><div class="top-actions"><div class="demo-tag"><i></i> Synthetic dataset</div><button class="secondary" id="export">Export analysis <span class="download">↓</span></button></div></header>
+<div class="page" id="dashboard">
+  <div class="hero"><div><div class="eyebrow">SUPPLY CHAIN INTELLIGENCE</div><h1>Inventory risk, anticipated.</h1><p>Identify component shortages before they disrupt production.</p></div><div class="hero-meta"><span>FORECAST WINDOW</span><strong>Next 14 days</strong><small>Daily inventory projection</small></div></div>
+  <section class="scenario panel">
+    <div class="section-head"><div><h2>Scenario simulator</h2><p>Stress-test the inventory plan with demand and supply disruptions.</p></div><button id="reset" class="text-button">Reset scenario</button></div>
+    <div class="presets" id="presets"><button data-preset="baseline" class="preset"><strong>Baseline</strong><small>Current plan</small></button><button data-preset="demand" class="preset"><strong>Demand surge</strong><small>+30% demand</small></button><button data-preset="delay" class="preset"><strong>Supplier delay</strong><small>+5 days lead time</small></button><button data-preset="combined" class="preset"><strong>Combined stress</strong><small>Surge + delay</small></button></div>
+    <div class="sliders">
+      <div class="control"><label for="demand">Demand change <output id="demand-val">+30%</output></label><input id="demand" type="range" min="-20" max="80" step="5" value="30"><small><span>−20%</span><span>+80%</span></small></div>
+      <div class="control"><label for="delay">Supplier delay <output id="delay-val">5 days</output></label><input id="delay" type="range" min="0" max="10" step="1" value="5"><small><span>On schedule</span><span>10 days late</span></small></div>
+      <div class="scenario-note"><span class="pulse"></span><div><strong>Live recalculation</strong><small>Every change updates all metrics, forecasts and recommendations.</small></div></div>
+    </div>
+  </section>
+  <div class="kpis">
+    <article class="kpi"><div class="kpi-label">At-risk components <span class="kpi-icon orange">!</span></div><div class="metric" id="kpi-risk">—</div><div class="kpi-foot" id="diff-risk"></div></article>
+    <article class="kpi"><div class="kpi-label">Unfilled unit demand <span class="kpi-icon blue">▥</span></div><div class="metric" id="kpi-units">—</div><div class="kpi-foot" id="diff-units"></div></article>
+    <article class="kpi"><div class="kpi-label">Order value at risk <span class="kpi-icon orange">$</span></div><div class="metric" id="kpi-value">—</div><div class="kpi-foot" id="diff-value"></div></article>
+    <article class="kpi"><div class="kpi-label">Projected fill rate <span class="kpi-icon green">✓</span></div><div class="metric" id="kpi-fill">—</div><div class="kpi-foot" id="diff-fill"></div></article>
+  </div>
+  <section class="analysis-grid">
+    <article class="panel forecast">
+      <div class="section-head"><div><h2>Inventory forecast</h2><p>Projected available units and incoming replenishment.</p></div><select id="sku-select" aria-label="Component to forecast"></select></div>
+      <div class="chart-info"><span><i class="legend baseline"></i>Baseline</span><span><i class="legend stress"></i>Selected scenario</span><span><i class="legend danger"></i>Stockout days</span></div>
+      <div class="canvas-wrap"><canvas id="chart" role="img" aria-label="Projected inventory over 14 days"></canvas></div>
+      <div class="forecast-foot"><div><small>Opening inventory</small><strong id="forecast-stock"></strong></div><div><small>Scenario daily demand</small><strong id="forecast-demand"></strong></div><div><small>First shortage</small><strong id="forecast-shortage"></strong></div></div>
+    </article>
+    <article class="panel priorities"><div class="section-head"><div><h2>Priority interventions</h2><p>Ranked by unfilled order value.</p></div><span class="count" id="priority-count"></span></div><div id="priority-list"></div><div class="insight"><strong>Business impact</strong><p id="insight-text"></p></div></article>
+  </section>
+  <section class="panel inventory">
+    <div class="section-head table-head"><div><h2>Component risk register</h2><p>Click a component to inspect its daily forecast.</p></div><div class="table-tools"><input type="search" id="search" placeholder="Search components" aria-label="Search components"><select id="filter" aria-label="Filter risk"><option value="all">All statuses</option><option value="risk">At risk</option><option value="healthy">Healthy</option></select></div></div>
+    <div class="table-scroll"><table><thead><tr><th>Component / SKU</th><th>On hand</th><th>Daily demand</th><th>Receipt day</th><th>First shortage</th><th>Unfilled units</th><th>Value at risk</th><th>Status</th></tr></thead><tbody id="table-body"></tbody></table></div>
+    <div class="table-footer" id="table-footer"></div>
+  </section>
+  <footer>Independent interview concept · Synthetic component data · Not affiliated with Hubbell · Forecasts are illustrative.</footer>
+</div>
+<div id="method" class="page" hidden>
+  <div class="hero"><div><div class="eyebrow">PROJECT OVERVIEW</div><h1>From data to decisions.</h1><p>A transparent inventory forecasting prototype for manufacturing IT.</p></div></div>
+  <section class="panel method-panel"><h2>The problem</h2><p>Manufacturing teams must balance available components, incoming deliveries and customer demand. Unexpected supplier delays or demand increases can make a previously safe inventory plan risky. This demo calculates projected shortages and prioritizes the items with the highest estimated commercial impact.</p></section>
+  <section class="panel method-panel"><h2>Data pipeline</h2><div class="pipeline"><div><strong>1. ERP-style data</strong><small>SKU, on-hand stock, daily demand, open inbound receipt and unit value</small></div><span>›</span><div><strong>2. Scenario inputs</strong><small>Demand multiplier and supplier delay, with optional expedited receipts</small></div><span>›</span><div><strong>3. Forecast engine</strong><small>Day-by-day stock balance and unfilled demand over 14 days</small></div><span>›</span><div><strong>4. Risk intelligence</strong><small>KPIs, sorted priorities and downloadable scenario summary</small></div></div></section>
+  <section class="panel method-panel"><h2>Forecast assumptions</h2><div class="equation">Available units = prior closing stock + scheduled receipts<br>Units filled = minimum(available units, scenario demand)<br>Closing stock = available units − units filled<br>Unfilled demand = scenario demand − units filled</div><p>The engine repeats these steps for each SKU and each day. Value at risk is unfilled units multiplied by illustrative unit value. Fill rate is fulfilled units divided by total demand. Receipts posted after the 14-day forecast are excluded. A shortage is counted only when demand cannot be fulfilled, not simply when stock reaches zero.</p><p><strong>Limitations:</strong> demand is constant per day within each scenario, unfilled demand is treated as lost within the modeled day (not backordered), and each component has one planned receipt. This is not an actual ERP or production system and does not use real Hubbell data.</p></section>
+  <section class="panel method-panel"><h2>Path to enterprise deployment</h2><p>A real implementation could connect to read-only ERP inventory, purchase order and demand extracts; store cleaned records in SQL; run a scheduled forecast job; and expose results in a BI dashboard. Validate assumptions against historical performance and establish role-based access before relying on the outputs.</p><p><strong>Prototype stack:</strong> HTML, CSS and JavaScript; deterministic simulation; browser-based charts and CSV export. No API credentials, external services or live company data required.</p><button id="back" class="primary">Return to risk analytics</button></section>
+</div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
